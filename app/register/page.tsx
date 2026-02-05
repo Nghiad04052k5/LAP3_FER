@@ -1,45 +1,49 @@
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import Link from "next/link"
-
-export default function RegisterPage() {
+export default function LoginPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle className="text-center text-2xl">
-            Create an account
-          </CardTitle>
-        </CardHeader>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-100 to-blue-100 px-4">
+      <div className="w-[470px] h-[300px] bg-white p-10 rounded-xl shadow-lg border border-gray-200">
+        <h1 className="text-3xl font-bold text-center text-purple-700 mb-6">Register</h1>
 
-        <CardContent className="space-y-4">
-          <Button variant="outline" className="w-full">
-            Sign up with Google
-          </Button>
-
-          <div className="text-center text-sm text-gray-500">
-            Or sign up with email
+        <form className="space-y-5">
+          <div>
+            <label htmlFor="email" style={{ marginLeft: "10px", marginBottom: "7px" }} className="block text-sm font-medium text-gray-700 mb-1">
+              Email
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Nhập email"
+              className="w-[430px] box-border border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500" style={{ marginLeft: "10px", marginBottom: "7px", padding:'1%' }}
+            />
           </div>
 
-          <Input type="text" placeholder="Full name" />
-          <Input type="email" placeholder="Email address" />
-          <Input type="password" placeholder="Password" />
+          <div>
+            <label htmlFor="password" style={{ marginLeft: "10px", marginBottom: "7px" }} className="block text-sm font-medium text-gray-700 mb-1">
+              Password
+            </label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Nhập mật khẩu"
+              className="w-[430px] box-border border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500" style={{ marginLeft: "10px", marginBottom: "7px", padding:'1%' }}
+            />
+          </div>
 
-          <Button className="w-full">Continue</Button>
+          <button
+            type="submit"
+            className="w-[430px] box-border border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500" style={{ marginLeft: "10px", marginBottom: "7px", padding:'1%', marginTop:'12px' }}
+          >
+            Đăng ký
+          </button>
+        </form>
 
-          <p className="text-center text-sm">
-            Already have an account?{" "}
-            <Link href="/login" className="text-blue-600 hover:underline">
-              Login
-            </Link>
-          </p>
-
-          <p className="text-xs text-center text-gray-500">
-            By clicking Continue, you agree to our Terms of Service and Privacy Policy.
-          </p>
-        </CardContent>
-      </Card>
+        <div className="flex justify-between text-sm mt-4">
+          <a href="#" className="text-purple-600 hover:underline" style={{ marginLeft:'16px', marginTop:'12px'}}>Forget password</a>
+          <a href="#" className="text-purple-600 hover:underline" style={{ marginRight: '29px', marginTop: '12px'}}>Login</a>
+        </div>
+      </div>
     </div>
   )
 }

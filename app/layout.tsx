@@ -1,5 +1,7 @@
 import "./globals.css"
 import React from "react"
+import { CartProvider } from "../context/CarContext"
+
 
 export const metadata = {
   title: "Shoe Store",
@@ -14,7 +16,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head />
-      <body>{children}</body>
+      <body>
+        <CartProvider>
+          {children}
+        </CartProvider>
+      </body>
     </html>
   )
 }
